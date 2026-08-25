@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — MAIE</title>
+  <meta name="description" content="Shop the MAIE drop — dresses, tailoring, knits and accessories. Filter by mood: City, Dinner, Weekend, Occasion.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <button class="icon-btn burger" data-burger aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+    </button>
+    <nav class="header__nav" aria-label="Primary">
+      <a href="shop.html" aria-current="page">New in</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#moods">Moods</a>
+      <a href="index.html#lookbook">Lookbook</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="MAIE home">MAIE</a>
+    <div class="header__actions">
+      <button class="icon-btn" data-open-search aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <button class="icon-btn" data-open-wish aria-label="Saved pieces">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.2 4.7 12.9a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.3.4.3-.4a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"/></svg>
+        <span class="badge" data-wish-badge>0</span>
+      </button>
+      <button class="icon-btn" data-open-cart aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12.5H7L6 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+        <span class="badge" data-cart-badge>0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" role="dialog" aria-label="Menu">
+    <div class="mobile-menu__top">
+      <span class="logo">MAIE</span>
+      <button class="icon-btn" data-menu-close aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="22" height="22"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__links" aria-label="Mobile">
+      <a href="shop.html">New in</a>
+      <a href="shop.html">Shop all</a>
+      <a href="index.html#moods">Shop by mood</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="index.html#newsletter">15% off — join</a>
+    </nav>
+    <p class="mobile-menu__foot">Free shipping over 1 500 kr · 30-day returns</p>
+  </div>
+
+  <main id="main">
+    <div class="page-head wrap">
+      <span class="eyebrow">Drop 08 — Oslo edition</span>
+      <h1 class="display" style="margin-top:.9rem" data-shop-title>The <em>drop</em></h1>
+      <p data-shop-blurb>Every piece from the current drop. New styles land every week — bestsellers rarely come back.</p>
+    </div>
+
+    <div class="wrap" style="padding: 0 var(--gutter)">
+      <div class="toolbar">
+        <div class="chips" data-mood-chips role="group" aria-label="Filter by mood">
+          <button class="chip is-on" data-mood="all">All</button>
+          <button class="chip" data-mood="city">City</button>
+          <button class="chip" data-mood="dinner">Dinner</button>
+          <button class="chip" data-mood="weekend">Weekend</button>
+          <button class="chip" data-mood="occasion">Occasion</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.6rem">
+          <span class="toolbar__count" data-count></span>
+          <label class="sort">Sort
+            <select data-sort aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="asc">Price ↑</option>
+              <option value="desc">Price ↓</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid-products" data-grid></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="logo">MAIE</span>
+        <p>Womenswear from Oslo. New drops weekly — made to be worn now, kept for years.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">New in</a></li>
+          <li><a href="shop.html?mood=city">City</a></li>
+          <li><a href="shop.html?mood=dinner">Dinner</a></li>
+          <li><a href="shop.html?mood=weekend">Weekend</a></li>
+          <li><a href="shop.html?mood=occasion">Occasion</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping &amp; returns</a></li>
+          <li><a href="#">Size guide</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>MAIE</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="index.html#lookbook">Lookbook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>© 2026 MAIE, Oslo. All rights reserved.</span>
+      <div class="footer__pay" aria-label="Accepted payment methods">
+        <span>VISA</span><span>MC</span><span>KLARNA</span><span>VIPPS</span><span>APPLE&nbsp;PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>
