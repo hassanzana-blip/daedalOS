@@ -1,1 +1,7 @@
 * text=auto eol=crlf
+
+# Vendored agent skills: keep LF so the shebang'd scripts stay runnable on
+# Unix and the skills-lock.json content hashes keep matching upstream.
+.agents/** text eol=lf
+.claude/** text eol=lf
+skills-lock.json text eol=lf
