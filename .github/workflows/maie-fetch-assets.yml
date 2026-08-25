@@ -1,0 +1,58 @@
+name: Fetch MAIE campaign assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download originals
+        run: |
+          mkdir -p raw maie-assets
+          base="https://d8j0ntlcm91z4.cloudfront.net/user_3Gtf2xJh6TlUwOwR0inqII7wr1E"
+          while read -r n f e; do curl -sf "$base/$f.$e" -o "raw/$n.$e" & done <<'LIST'
+          00-hero hf_20260825_143321_967c4987-e473-4d38-acba-3f67783f06ba png
+          01-mood-city hf_20260825_143321_2ac9e5a0-e5e6-46ea-949b-890dfc2e242f png
+          02-mood-dinner hf_20260825_143321_7b7f5433-78fc-4aeb-8a1f-4def3c74b403 png
+          03-mood-weekend hf_20260825_143321_2c93b314-d1a7-4920-a136-e87c355c7d9c png
+          04-mood-occasion hf_20260825_143321_073a4634-3227-45b5-9e02-a17c4193fedf png
+          05-p-solveig hf_20260825_143321_71fe98d3-279f-4d83-b6f9-f1250931ab50 png
+          06-p-astrid hf_20260825_143321_66e058ab-e8d3-4bc8-82cb-f8222db65865 png
+          07-p-nora hf_20260825_143321_ddfbe909-cd99-42e5-b9cf-fddea03f7cb9 png
+          08-p-ingrid hf_20260825_143321_fd70a569-2fa9-4eaa-8781-bd48acfc0230 png
+          09-p-live hf_20260825_143322_2c270f81-6167-4c9e-933f-8ce635910146 png
+          10-p-maja hf_20260825_143321_bd3dca44-3553-4cc0-acc6-507807e3d96f png
+          11-p-sigrid hf_20260825_143321_b3cb984c-bb2e-4af3-810d-c18d7e5b3959 png
+          12-p-elin hf_20260825_143338_96451cb6-d5db-4541-8c19-6837b9b186b6 png
+          13-editorial hf_20260825_143338_a41d0ded-267f-41ee-9807-61b59cf8e332 png
+          14-social-1 hf_20260825_143338_3e211132-ee14-4f76-8190-39dbab3e8784 png
+          15-social-2 hf_20260825_143338_1fdf08a6-d5c6-45e2-b5d3-fe99a7859fd6 png
+          16-social-3 hf_20260825_143338_a0cce0f8-ec9d-4dc7-8cb2-5a0676a4870a png
+          17-social-4 hf_20260825_143338_9edf6b94-2808-4d6b-93bb-a94a79d2a292 png
+          18-lookbook hf_20260825_143338_1ccfd298-6652-45ce-a5d9-3e777f14e4c8 png
+          19-hero-film hf_20260825_143707_a817cb41-9fba-4ad3-998a-0376f56a760a mp4
+          20-satin-loop hf_20260825_143650_cc38d2a3-6a80-4c8b-96bc-f74e042e03e6 mp4
+          LIST
+          wait
+          ls -la raw && [ "$(ls raw | wc -l)" = "21" ]
+      - name: Compress for web
+        run: |
+          for f in raw/*.png; do n=$(basename "$f" .png); case $n in
+            00-hero) convert "$f" -resize 1920x -quality 80 "maie-assets/$n.webp";;
+            18-lookbook) convert "$f" -resize 1920x -quality 76 "maie-assets/$n.webp";;
+            13-editorial) convert "$f" -resize 1100x -quality 76 "maie-assets/$n.webp";;
+            14-*|15-*|16-*|17-*) convert "$f" -resize 800x -quality 74 "maie-assets/$n.webp";;
+            *) convert "$f" -resize 1080x -quality 76 "maie-assets/$n.webp";;
+          esac; done
+          ffmpeg -y -loglevel error -i raw/19-hero-film.mp4 -vf scale=1280:-2 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -an -movflags +faststart maie-assets/hero-film.mp4
+          ffmpeg -y -loglevel error -i raw/20-satin-loop.mp4 -vf scale=720:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -an -movflags +faststart maie-assets/satin-loop.mp4
+          montage $(ls maie-assets/*.webp | sort) -tile 5x4 -geometry 240x320+3+3 -background '#1a1a1a' -quality 68 maie-assets/contact-sheet.jpg
+          ls -la maie-assets
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f maie-assets
+          git commit -m "Add MAIE campaign web assets (temporary transfer branch)"
+          git push
