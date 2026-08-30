@@ -1,0 +1,18 @@
+{
+  "extraKnownMarketplaces": {
+    "finance-skills": {
+      "source": {
+        "source": "github",
+        "repo": "himself65/finance-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "finance-market-analysis@finance-skills": true,
+    "finance-social-readers@finance-skills": true,
+    "finance-data-providers@finance-skills": true,
+    "finance-startup-tools@finance-skills": true,
+    "finance-ui-tools@finance-skills": true,
+    "finance-skill-creator@finance-skills": true
+  }
+}
